@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北九州環島之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f9fafb;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .info-icon {
+            font-size: 1.5rem;
+            color: #14b8a6;
+        }
+        .tab-button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #4b5563;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .tab-button.active {
+            color: #0d9488;
+            background-color: #ccfbf1;
+            border-color: #5eead4;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #e5e7eb;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -39px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #14b8a6;
+            border: 2px solid white;
+        }
+        .timeline-time {
+            font-weight: bold;
+            color: #111827;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-5xl">
+
+        <!-- 手冊標題 -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-teal-600">北九州環島之旅</h1>
+            <p class="text-lg text-gray-500 mt-2">2025/11/22 - 2025/11/30</p>
+        </header>
+
+        <!-- 行程總覽 -->
+        <div class="card">
+            <h2 class="text-2xl font-bold mb-4 text-teal-700">✈️ 旅程總覽</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-icon">✈️</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-500">去程航班</h3>
+                        <p class="text-lg">IT240 (06:45 → 10:00)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✈️</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-500">回程航班</h3>
+                        <p class="text-lg">JX835 (10:55 → 12:40)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🚗</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-500">主要交通</h3>
+                        <p class="text-lg">租車自駕</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">👥</span>
+                    <div>
+                        <h3 class="font-semibold text-gray-500">同行旅伴</h3>
+                        <p class="text-lg">魯 / 喬 / 甚</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 每日行程 (分頁結構) -->
+        <div class="card">
+            <!-- 分頁按鈕 -->
+            <div id="tab-buttons" class="flex flex-wrap gap-2 mb-6 border-b pb-4">
+                <!-- JS 會動態生成按鈕 -->
+            </div>
+
+            <!-- 分頁內容 -->
+            <div id="tab-contents">
+                <!-- Day 1 -->
+                <div class="tab-pane" data-day="1">
+                    <h3 class="text-xl font-bold mb-4">Day 1: 2025/11/22 (六) | 福岡機場 → 熊本</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">06:45 - 10:00</span> | ✈️ 搭乘虎航 IT240 前往福岡機場。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 🚗 於機場取車後，出發前往熊本。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 📍 景點：八女地區觀光 (八女觀光案内所、福島八幡宮、立花酒廠)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">15:00</span> | 🏨 辦理入住：上水前寺パレス (Airbnb)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：マンガ倉庫。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 於熊本市區享用晚餐。</p></div>
+                    </div>
+                </div>
+                <!-- Day 2 -->
+                <div class="tab-pane hidden" data-day="2">
+                    <h3 class="text-xl font-bold mb-4">Day 2: 2025/11/23 (日) | 熊本 → 阿蘇</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">08:30</span> | 📍 景點：早餐後出發，參觀水前寺成趣園。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 🚗 前往阿蘇地區。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：探索草千里/火山口、白川水源、上色見熊野座神社。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">16:00 - 21:00</span> | 🏨 辦理入住：Hokkoma Aso (Booking)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 餐食：超市購物，自行料理晚餐。</p></div>
+                    </div>
+                </div>
+                <!-- Day 3 -->
+                <div class="tab-pane hidden" data-day="3">
+                    <h3 class="text-xl font-bold mb-4">Day 3: 2025/11/24 (一) | 阿蘇 → 高千穗 → 佐賀</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 🚗 早餐後，前往高千穗。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">08:30 - 17:00</span> | 📍 景點：遊覽高千穗峽、天岩戸神社。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 🍽 午餐：高千穗牛燒肉 和。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：前往熊本，參觀熊本城 (09:00-17:00)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">17:00 - 22:00</span> | 🍽 晚餐：佐賀牛燒肉 季樂本店。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🏨 前往佐賀，辦理入住：佐賀新大谷飯店 (Booking)。</p></div>
+                    </div>
+                </div>
+                <!-- Day 4 -->
+                 <div class="tab-pane hidden" data-day="4">
+                    <h3 class="text-xl font-bold mb-4">Day 4: 2025/11/25 (二) | 佐賀 → 豪斯登堡</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 📍 景點：太原のイチョウ(銀杏)、佐賀城跡。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 📍 景點：大魚神社(需查潮汐)、祐德稻荷神社。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 🚗 前往豪斯登堡。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">15:00</span> | 🏨 辦理入住：JR豪斯登堡大倉酒店 (Booking)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 📍 景點：遊覽豪斯登堡夜景，並於園區內晚餐。</p></div>
+                    </div>
+                </div>
+                <!-- Day 5 -->
+                <div class="tab-pane hidden" data-day="5">
+                    <h3 class="text-xl font-bold mb-4">Day 5: 2025/11/26 (三) | 豪斯登堡一日遊</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">10:00 - 22:00</span> | 📍 景點：全日暢遊豪斯登堡。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 🚗 可開車前往佐世保市區用餐或逛佐世保五番街。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：可考慮前往九十九島觀光公園。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 於佐世保或返回豪斯登堡晚餐。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">住宿</span> | 🏨 JR豪斯登堡大倉酒店 (Booking)。</p></div>
+                    </div>
+                </div>
+                 <!-- Day 6 -->
+                <div class="tab-pane hidden" data-day="6">
+                    <h3 class="text-xl font-bold mb-4">Day 6: 2025/11/27 (四) | 豪斯登堡 → 唐津</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 🚗 早餐後退房，前往有田，參觀陶山神社。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 🍽 午餐：カイロ堂(佐賀牛便當)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：前往唐津，遊覽唐津城、鏡山展望台、虹之松原。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">15:00</span> | 🏨 辦理入住：唐津海濱飯店 (官網)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 晚餐：唐津漢堡或於唐津市區用餐。</p></div>
+                    </div>
+                </div>
+                <!-- Day 7 -->
+                <div class="tab-pane hidden" data-day="7">
+                    <h3 class="text-xl font-bold mb-4">Day 7: 2025/11/28 (五) | 唐津 → 博多</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">07:30 - 12:00</span> | 📍 景點：呼子朝市，並在此享用早餐/午餐。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 📍 景點：可搭乘呼子觀光船。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：前往糸島，參觀手工花鹽布丁、櫻井神社、UOVO、夫婦岩。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">16:00</span> | 🏨 前往博多，辦理入住：蒙坦博多旅館 (Agoda)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 晚餐：糸島海鮮堂或返回博多吃牛腸鍋/鰻魚飯。</p></div>
+                    </div>
+                </div>
+                <!-- Day 8 -->
+                <div class="tab-pane hidden" data-day="8">
+                    <h3 class="text-xl font-bold mb-4">Day 8: 2025/11/29 (六) | 博多一日遊</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">07:00</span> | 🍽 早餐：TANYA博多(牛舌)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | � 景點：市區觀光 (櫛田神社、日吉神社)。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">中午</span> | 📍 景點：前往太宰府，並於周邊用餐。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 📍 景點：前往鳥栖 Premium Outlets 購物。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">晚上</span> | 🍽 晚餐：鳥栖或返回博多吃牛腸鍋。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">住宿</span> | 🏨 蒙坦博多旅館 (Agoda)。</p></div>
+                    </div>
+                </div>
+                <!-- Day 9 -->
+                <div class="tab-pane hidden" data-day="9">
+                     <h3 class="text-xl font-bold mb-4">Day 9: 2025/11/30 (日) | 博多 → 福岡機場 → 甜蜜的家</h3>
+                     <div class="timeline">
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">上午</span> | 🚗 早餐後，整理行裝，準備前往機場還車。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">~09:00</span> | ✈️ 抵達福岡機場，辦理登機手續。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">10:55 - 12:40</span> | ✈️ 搭乘星宇航空 JX835 返回台灣。</p></div>
+                        <div class="timeline-item"><span class="timeline-dot"></span><p><span class="timeline-time">下午</span> | 🏠 平安抵達，返回溫暖的家。</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center mt-12 mb-4">
+            <p class="text-gray-500">祝您有趟平安、愉快的旅程！</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabButtonsContainer = document.getElementById('tab-buttons');
+            const tabContentsContainer = document.getElementById('tab-contents');
+            const panes = tabContentsContainer.querySelectorAll('.tab-pane');
+            
+            // 動態生成分頁按鈕
+            panes.forEach((pane, index) => {
+                const day = pane.getAttribute('data-day');
+                const button = document.createElement('button');
+                button.className = 'tab-button';
+                button.textContent = `Day ${day}`;
+                button.setAttribute('data-target', day);
+                if (index === 0) {
+                    button.classList.add('active');
+                    pane.classList.remove('hidden');
+                } else {
+                     pane.classList.add('hidden');
+                }
+                tabButtonsContainer.appendChild(button);
+            });
+
+            const buttons = tabButtonsContainer.querySelectorAll('.tab-button');
+
+            // 按鈕點擊事件
+            tabButtonsContainer.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON') return;
+
+                const targetDay = e.target.getAttribute('data-target');
+
+                // 更新按鈕狀態
+                buttons.forEach(button => {
+                    button.classList.remove('active');
+                });
+                e.target.classList.add('active');
+
+                // 更新內容顯示
+                panes.forEach(pane => {
+                    if (pane.getAttribute('data-day') === targetDay) {
+                        pane.classList.remove('hidden');
+                    } else {
+                        pane.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+�
